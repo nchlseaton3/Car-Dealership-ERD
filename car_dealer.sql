@@ -109,4 +109,27 @@ INSERT INTO invoices(car_vin, customer_id, salesperson_id, sale_date, sale_price
   ('5YJ3E1EA7KF317000', 4, 4, '2024-06-02', 32900.00),
   ('1N4AL3AP4JC200987', 5, 5, '2021-12-12', 15990.00);
 
+INSERT INTO mechanics(first_name,last_name,phone,hire_date,ase_cert) VALUES
+  ('Tony','Nguyen','336-555-0777','2020-01-15',1),
+  ('Bianca','Lopez','919-555-0888','2022-07-09',0),
+  ('Greg','Miller','980-555-0999','2019-05-30',1),
+  ('Sofia','Martinez','704-555-1000','2023-03-12',1),
+  ('Jamal','Harris','828-555-1111','2021-10-21',0);
 
+INSERT INTO service_tickets(car_vin, customer_id, opened_at, closed_at, odometer, notes) VALUES
+  ('3VW2K7AJ5DM123456', 1, '2024-10-01 09:00','2024-10-01 12:00', 112000, 'Brake pad replacement'),
+  ('1HGCM82633A004352', 2, '2024-10-05 10:00','2024-10-05 11:30', 29050,  'Oil & filter change'),
+  ('5YJ3E1EA7KF317000', 4, '2024-10-10 08:30','2024-10-10 09:45', 41500,  'Tire rotation'),
+  ('WAUZZZ8V0JA123999', 3, '2024-10-12 13:15', NULL, 38250, 'Check engine light diagnosis'),
+  ('2T1BURHE0GC612345', 5, '2024-10-15 14:00','2024-10-15 16:30', 72550, 'Battery replacement');
+
+INSERT INTO work_logs(ticket_id, mechanic_id, description, hours, started_at, finished_at) VALUES
+  (1, 1, 'Inspect brakes', 0.5, '2024-10-01 09:00','2024-10-01 09:30'),
+  (1, 3, 'Replace front pads', 1.0, '2024-10-01 09:30','2024-10-01 10:30'),
+  (2, 2, 'Drain & replace oil', 0.7, '2024-10-05 10:10','2024-10-05 10:52'),
+  (3, 4, 'Rotate all tires', 0.8, '2024-10-10 08:35','2024-10-10 09:23'),
+  (4, 5, 'OBD-II diagnostics', 1.2, '2024-10-12 13:20','2024-10-12 14:32'),
+  (5, 1, 'Battery test & replace', 1.1, '2024-10-15 14:05','2024-10-15 15:11');
+
+
+SELECT * FROM service_tickets
