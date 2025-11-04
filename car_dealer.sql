@@ -28,4 +28,16 @@ CREATE TABLE cars(
   mileage      INTEGER DEFAULT 0
 );
 
-SELECT * FROM cars
+- 2) Sales / Invoices
+
+CREATE TABLE invoices(
+  id              INTEGER PRIMARY KEY,
+  car_vin         VARCHAR(20) NOT NULL UNIQUE,
+  customer_id     INTEGER NOT NULL,
+  salesperson_id  INTEGER NOT NULL,
+  sale_date       DATE NOT NULL,
+  sale_price      NUMERIC NOT NULL CHECK (sale_price > 0),
+  FOREIGN KEY (car_vin)        REFERENCES cars(vin),
+  FOREIGN KEY (customer_id)    REFERENCES customers(id),
+  FOREIGN KEY (salesperson_id) REFERENCES salespersons(id)
+);
