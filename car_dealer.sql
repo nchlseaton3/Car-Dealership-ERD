@@ -41,3 +41,38 @@ CREATE TABLE invoices(
   FOREIGN KEY (customer_id)    REFERENCES customers(id),
   FOREIGN KEY (salesperson_id) REFERENCES salespersons(id)
 );
+
+-- 3) Service / Maintenance
+
+CREATE TABLE mechanics(
+  id           INTEGER PRIMARY KEY,
+  first_name   VARCHAR(50) NOT NULL,
+  last_name    VARCHAR(50) NOT NULL,
+  phone        VARCHAR(15),
+  hire_date    DATE,
+  ase_cert     INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE service_tickets(
+  id           INTEGER PRIMARY KEY,
+  car_vin      VARCHAR(20) NOT NULL,
+  customer_id  INTEGER NOT NULL,
+  opened_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  closed_at    DATETIME,
+  odometer     INTEGER,
+  notes        VARCHAR(255),
+  FOREIGN KEY (car_vin)     REFERENCES cars(vin),
+  FOREIGN KEY (customer_id) REFERENCES customers(id)
+);
+
+CREATE TABLE work_logs(
+  id            INTEGER PRIMARY KEY,
+  ticket_id     INTEGER NOT NULL,
+  mechanic_id   INTEGER NOT NULL,
+  description   VARCHAR(255) NOT NULL,
+  hours         REAL NOT NULL CHECK (hours >= 0),
+  started_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
+  finished_at   DATETIME,
+  FOREIGN KEY (ticket_id)   REFERENCES service_tickets(id),
+  FOREIGN KEY (mechanic_id) REFERENCES mechanics(id)
+);
