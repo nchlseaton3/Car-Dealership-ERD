@@ -132,4 +132,12 @@ INSERT INTO work_logs(ticket_id, mechanic_id, description, hours, started_at, fi
   (5, 1, 'Battery test & replace', 1.1, '2024-10-15 14:05','2024-10-15 15:11');
 
 
-SELECT * FROM service_tickets
+
+
+SELECT * FROM customers;
+SELECT * FROM salespersons;
+SELECT * FROM cars;
+SELECT * FROM invoices;
+SELECT * FROM mechanics;
+SELECT * FROM service_tickets;
+SELECT * FROM work_logs;
